@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "All rights reserved"
+
+[[mods]]
+    modId = "disabledtrades"
+    version = "${mod_version}"
+    displayName = "Disabled Trades"
+    description = "Disables villager trades completely."
+    authors = "shoqapik"
+
+[[dependencies.disabledtrades]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "${neo_version_range}"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.disabledtrades]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "${minecraft_version_range}"
+    ordering = "NONE"
+    side = "BOTH"

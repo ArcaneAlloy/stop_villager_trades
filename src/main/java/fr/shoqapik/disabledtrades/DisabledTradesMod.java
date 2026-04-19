@@ -1,27 +1,22 @@
 package fr.shoqapik.disabledtrades;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import com.mojang.logging.LogUtils;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import org.slf4j.Logger;
 
 @Mod(DisabledTradesMod.MODID)
-public class DisabledTradesMod
-{
+public class DisabledTradesMod {
+
     public static final String MODID = "disabledtrades";
+    private static final Logger LOGGER = LogUtils.getLogger();
 
-    public DisabledTradesMod()
-    {
-        MinecraftForge.EVENT_BUS.register(this);
-    }
+    public DisabledTradesMod(IEventBus modEventBus) {
+        // Both events are on the GAME bus in NeoForge 1.21.1
+        NeoForge.EVENT_BUS.register(new TradesEventHandler());
+        NeoForge.EVENT_BUS.register(new InteractEventHandler());
 
-    @SubscribeEvent
-    public void playerInterractMob(PlayerInteractEvent.EntityInteract event){
-        if(event.getTarget() instanceof Villager){
-            event.setCanceled(true);
-        }
+        LOGGER.info("[DisabledTrades] Mod initialized.");
     }
 }
